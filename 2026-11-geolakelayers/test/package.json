@@ -1,0 +1,9 @@
+{
+  "name": "geolakelayers-browser-checks",
+  "private": true,
+  "type": "module",
+  "description": "Headless browser checks against a deployed GeoLakeLayers gateway",
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
