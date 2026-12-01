@@ -1,0 +1,38 @@
+Databricks Custom Data Feed Provider for ArcGIS Enterprise
+Copyright (2026) Databricks, Inc.
+
+This software is provided under the Databricks License (see LICENSE). It uses the third-party works below, each
+under its own license.
+
+----------------------------------------------------------------------------------------------------------------
+Bundled in the provider package (.cdpk), not included in this repository
+----------------------------------------------------------------------------------------------------------------
+
+The provider's npm dependencies (nodejs-provider/package.json) and their transitive dependencies are downloaded
+by npm install and bundled in node_modules/ inside each .cdpk package. Each one keeps its own license, and its
+license file is included with it in the package. The direct dependencies are:
+
+  @databricks/sql 1.12.0
+    Copyright Databricks, Inc. Apache License, Version 2.0.
+
+  pg 8.x (node-postgres)
+    Copyright (c) 2010 - 2021 Brian Carlson. MIT License.
+
+  dotenv 16.x
+    Copyright (c) 2015, Scott Motte. BSD 2-Clause License.
+
+The transitive dependencies are under the MIT, ISC, BSD 2-Clause, BSD 3-Clause, 0BSD and Apache 2.0 licenses
+(apache-arrow, flatbuffers and thrift are under Apache 2.0).
+
+The unit tests use mocha, chai and proxyquire (MIT License). They are development dependencies and are not
+included in the package.
+
+----------------------------------------------------------------------------------------------------------------
+Esri software and trademarks
+----------------------------------------------------------------------------------------------------------------
+
+The provider runs inside the ArcGIS Enterprise Custom Data Feeds runtime, which is Esri software that you install
+separately and that is subject to Esri's terms. The screenshots of ArcGIS software and the ArcGIS product icons in
+cdf-overview.png are included for documentation; the software shown is (c) Esri. ArcGIS, ArcGIS Enterprise,
+ArcGIS Pro and Esri are trademarks of Esri. Databricks, Lakebase and Unity Catalog are trademarks of Databricks,
+Inc. Other names are trademarks of their owners.

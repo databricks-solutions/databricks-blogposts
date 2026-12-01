@@ -1,0 +1,93 @@
+{
+  "name": "databricks-geospatial-provider",
+  "arcgisVersion": "12.0.0",
+  "parentServiceType": "FeatureServer",
+  "customdataRuntimeVersion": "1",
+  "type": "provider",
+  "editingEnabled": true,
+  "properties": {
+    "serviceParameters": [
+      {
+        "key": "workspace",
+        "label": "1. Common - Databricks Workspace Profile",
+        "description": "[NAME] in the .env or .databrickscfg, e.g. EAST. Enter - for DEFAULT."
+      },
+      {
+        "key": "geometryColumn",
+        "label": "2. Common - Geometry Column",
+        "description": "Column holding the geometry, e.g. geom. Required."
+      },
+      {
+        "key": "idField",
+        "label": "3. Common - ID Field",
+        "description": "Unique integer >= 1, e.g. objectid (0/NULL ids don't draw). Esri max 2147483647."
+      },
+      {
+        "key": "srid",
+        "label": "4. Common - Spatial Reference ID / SRID (default 4326)",
+        "description": "EPSG code, e.g. 4326. Enter - for the default."
+      },
+      {
+        "key": "maxRecordCount",
+        "label": "5. Common - Max Record Count (default 2000)",
+        "description": "Rows per page. Enter - for the default."
+      },
+      {
+        "key": "warehouseHttpPath",
+        "label": "6. Lakehouse - SQL Warehouse HTTP Path",
+        "description": "e.g. /sql/1.0/warehouses/a1b2c3d4e5f6a7b8. Enter - for Lakebase."
+      },
+      {
+        "key": "tableName",
+        "label": "7. Lakehouse - Table (catalog.schema.table)",
+        "description": "e.g. main.geo.cell_towers. Enter - for Lakebase."
+      },
+      {
+        "key": "geometryFormat",
+        "label": "8. Lakehouse - Geometry Format",
+        "description": "WKT, WKB, GEOJSON or GEOMETRY. Enter - to auto-detect."
+      },
+      {
+        "key": "timeColumn",
+        "label": "9. Lakehouse - Time Column",
+        "description": "Strongly recommended for data over time. Enter - if none (or Lakebase)."
+      },
+      {
+        "key": "lakebaseHost",
+        "label": "10. Lakebase - Host",
+        "description": "e.g. ep-name.database.<region>.cloud.databricks.com. Enter - for Lakehouse."
+      },
+      {
+        "key": "lakebasePort",
+        "label": "11. Lakebase - Port (default 5432)",
+        "description": "Enter - for the default (also for Lakehouse)."
+      },
+      {
+        "key": "lakebaseDatabase",
+        "label": "12. Lakebase - Database",
+        "description": "e.g. databricks_postgres. Enter - for Lakehouse."
+      },
+      {
+        "key": "lakebaseSchema",
+        "label": "13. Lakebase - Schema (default public)",
+        "description": "Enter - for the default (also for Lakehouse)."
+      },
+      {
+        "key": "lakebaseTable",
+        "label": "14. Lakebase - Table",
+        "description": "e.g. cases_editable. Enter - for Lakehouse."
+      },
+      {
+        "key": "editingEnabled",
+        "label": "15. Lakebase - Enable Editing",
+        "description": "true to allow edits. Enter - for read-only (or Lakehouse)."
+      },
+      {
+        "key": "minScale",
+        "label": "16. Common - Minimum Scale",
+        "description": "Hide when zoomed out past a scale (577791) or zoom 10. Enter - for none."
+      }
+    ]
+  },
+  "fileName": "databricks-geospatial-provider.cdpk"
+}

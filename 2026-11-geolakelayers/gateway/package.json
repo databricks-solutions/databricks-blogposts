@@ -1,0 +1,41 @@
+{
+  "name": "geolakelayers",
+  "version": "0.1.1",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "GeoLakeLayers: Unity Catalog tables as live map layers for Experience Builder and OGC clients, queried as each signed-in user (provider vendored from koop-provider-databricks @ a08f6e7)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.23.4 <23 || >=24.22.1"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "console:dev": "vite --config console/vite.config.ts",
+    "console:build": "vite build --config console/vite.config.ts"
+  },
+  "dependencies": {
+    "@databricks/sql": "^2.4.0",
+    "@koopjs/koop-core": "10.4.19",
+    "cors": "2.8.6",
+    "dotenv": "16.6.1",
+    "express": "4.22.1",
+    "js-sql-parser": "1.6.0"
+  },
+  "devDependencies": {
+    "@fontsource/dm-mono": "5.3.0",
+    "@fontsource/dm-sans": "5.3.0",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  },
+  "overrides": {
+    "basic-ftp": "^6.2.4",
+    "qs": "^6.16.1",
+    "joi": "^18.3.1"
+  }
+}
