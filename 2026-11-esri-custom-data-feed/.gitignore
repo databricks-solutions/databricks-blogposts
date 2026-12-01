@@ -1,0 +1,93 @@
+# Environment variables
+.env
+
+# Databricks workspace credentials (.databrickscfg) — never commit real ones
+.databrickscfg
+!.databrickscfg.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+*.pyc
+.tox/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output files
+*.geojson
+*.json
+!config/*.json
+!**/package*.json
+!**/*.json.example
+!.blogpost-sync.json
+!**/cdconfig.json
+
+# Databricks credentials
+nodejs-provider/src/databricks-config.json
+
+# Node modules
+node_modules/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Local files (don't commit)
+start-local.sh
+LOCAL_DEPLOYMENT.md
+arcgis-install-creds.md
+LOAD-TEST-RESULTS.md
+DATABRICKS-APPS-ARCHITECTURE.md
+CUJ_*.md
+COMPETITIVE-COMPARISON.md
+docs/
+
+# Provider packages
+*.cdpk
+
+# Demo app (contains copied provider source and credentials)
+app/
+
+# Local-only test/review artifacts (screenshots, model review outputs)
+testimages/
