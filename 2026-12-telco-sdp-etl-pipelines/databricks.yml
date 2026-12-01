@@ -1,0 +1,32 @@
+bundle:
+  name: telco_sdp_etl_pipelines
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for sources (schema "bronze") and pipeline output
+  schema:
+    description: Target schema for the pipeline tables
+    default: telco_sdp
+  rating_window_days:
+    description: Days of event dates that usage_rated re-rates on each refresh (the post uses 30)
+    default: 3650
+
+resources:
+  pipelines:
+    telco_sdp_etl:
+      name: telco_sdp_etl_${bundle.target}
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      continuous: false
+      configuration:
+        rating_window_days: ${var.rating_window_days}
+      root_path: ./src
+      libraries:
+        - glob:
+            include: ./src/transformations/**
+
+targets:
+  dev:
+    mode: development
+    default: true
