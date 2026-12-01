@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QGIS: the layer and how to connect · GeoLakeLayers live demo</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+  <div id="caption"></div>
+  <div id="status">Loading…</div>
+  <div id="connect">
+    <h2>Connect QGIS</h2>
+    <ol>
+      <li><b>Settings → Options → Authentication → +</b>. Pick <b>API Header</b>, add a header named
+        <code>Authorization</code> with the value <code>Bearer &lt;token&gt;</code>, and save it as <i>GeoLakeLayers</i>.
+        <a href="/#ogc" style="color:#4fc3e8">Copy a token</a> on the console's OGC / QGIS tab.</li>
+      <li><b>Layer → Data Source Manager → WFS / OGC API – Features → New</b>. Paste this landing page URL and pick
+        the auth config from step 1:
+        <div class="url"><input id="landing" readonly spellcheck="false" aria-label="Landing page URL"><button id="copy">Copy</button></div></li>
+      <li><b>Connect</b>, select <code>hex_r7</code>, then <b>Add</b>. The token lasts about an hour; paste a new one into
+        the same auth config when it expires.</li>
+    </ol>
+  </div>
+  <script type="module">
+    // The same layer and styling as the QGIS render (screenshots/ogc-qgis.png), drawn live in the browser:
+    // H3 r7 hexes across the northern Gulf of Mexico in a magma ramp by AIS pings, over a dark basemap
+    // MapLibre 6 ships as an ES module; its worker (vendor/maplibre-gl-worker.mjs) loads from beside it
+    import * as maplibregl from './vendor/maplibre-gl.mjs'
+    import { checkService, items, caption, status, done, fail, nav, popupHtml, landingUrl, RAMP, breaks, maplibreDarkStyle, firstLabelLayer } from './common.js'
+    nav()
+    const landing = document.getElementById('landing')
+    landing.value = landingUrl
+    document.getElementById('copy').onclick = async e => {
+      try { await navigator.clipboard.writeText(landingUrl); e.target.textContent = 'Copied' } catch (_) { landing.select() }
+    }
+    const BBOX = '-95.6,27.6,-88.6,30.6'
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: maplibreDarkStyle(),
+      bounds: [[-95.6, 27.6], [-88.6, 30.6]], attributionControl: { compact: true }
+    })
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left')
+    map.on('load', async () => {
+      try {
+        await checkService()
+        const hexes = await items('hex_r7', `bbox=${BBOX}`, n => status(`Loading hexes… ${n.toLocaleString()}`))
+        const cuts = breaks(hexes.features.map(f => f.properties.ping_count))
+        const step = ['step', ['get', 'ping_count'], RAMP[0], ...cuts.flatMap((c, i) => [c + 1, RAMP[i + 1]])]
+        map.addSource('hexes', { type: 'geojson', data: hexes })
+        map.addLayer({ id: 'hexes', type: 'fill', source: 'hexes', paint: { 'fill-color': step, 'fill-opacity': 0.92, 'fill-outline-color': 'rgba(0,0,0,0)' } }, firstLabelLayer(map))
+        // Identify, like QGIS's Identify Features tool on the same collection
+        let popup
+        map.on('click', 'hexes', e => {
+          if (popup) popup.remove()
+          popup = new maplibregl.Popup({ maxWidth: '340px' }).setLngLat(e.lngLat).setHTML(popupHtml('hex_r7', e.features[0].properties)).addTo(map)
+        })
+        map.on('mouseenter', 'hexes', () => { map.getCanvas().style.cursor = 'pointer' })
+        map.on('mouseleave', 'hexes', () => { map.getCanvas().style.cursor = '' })
+        const lo = [1, ...cuts.map(c => c + 1)]
+        caption({
+          client: 'Browser twin of the QGIS layer (MapLibre GL)',
+          title: 'QGIS: the layer and how to connect',
+          sub: `QGIS is a desktop app, so this page stands in for it: the same collection (${hexes.features.length.toLocaleString()} H3 r7 hexes, northern Gulf of Mexico AIS on July 4 2024) drawn the way QGIS draws it, with the steps to add it to QGIS itself on the right.`,
+          legend: RAMP.map((c, i) => [c, i < RAMP.length - 1 ? `${lo[i]}–${cuts[i]}` : `${lo[i]}+`]),
+          hint: 'Click a hex for its attributes, as QGIS\u2019s Identify tool would show them.'
+        })
+        map.once('idle', done)
+      } catch (err) { fail(err) }
+    })
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "databricks-data",
+  "label": "Databricks Data",
+  "type": "widget",
+  "version": "1.20.3",
+  "exbVersion": "1.20.0",
+  "author": "Anand Trivedi",
+  "description": "Browse Unity Catalog tables and add them to a map as live layers served by the Databricks feature gateway",
+  "copyright": "",
+  "license": "Databricks License",
+  "dependency": [
+    "jimu-arcgis"
+  ],
+  "publishMessages": [
+    "DATA_SOURCES_CHANGE"
+  ],
+  "properties": {},
+  "translatedLocales": [
+    "en"
+  ],
+  "defaultSize": {
+    "width": 360,
+    "height": 560
+  }
+}
