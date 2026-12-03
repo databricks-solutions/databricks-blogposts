@@ -6,7 +6,9 @@ resources:
       schema: ${var.schema}
       serverless: true
       continuous: false        # triggered
-      channel: PREVIEW         # required for depends_on (Public Preview)
+      # depends_on is in Public Preview (December 2026) and needs this channel.
+      # Once depends_on is generally available, this line can be removed.
+      channel: PREVIEW
       root_path: ../src/pipeline
       libraries:
         - glob:

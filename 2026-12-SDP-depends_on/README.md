@@ -39,7 +39,9 @@ datasets. Use the event log to confirm the setting (query 3 in `setup/queries.sq
 ## Prerequisites
 
 - A workspace with Unity Catalog and serverless pipelines, and a catalog where you can create a schema.
-- `depends_on` is in Public Preview: the pipeline must use the PREVIEW channel (set in the bundle).
+- As of December 2026, `depends_on` is in Public Preview and needs the pipeline's PREVIEW channel, which the
+  bundle sets. Check the [`depends_on` documentation](https://docs.databricks.com/aws/en/ldp/flows-depends-on)
+  for the current status; once it is generally available, the `channel` line can be removed.
 - A recent Databricks CLI (tested with v1.28.0), authenticated to the workspace (`databricks auth login`).
   `setup/setup.sh` runs the table DDL with `databricks experimental aitools tools query`, which uses a
   SQL warehouse; if your CLI lacks that command, run `setup/dim_customer.sql` in the SQL editor.
