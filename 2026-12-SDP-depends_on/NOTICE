@@ -1,0 +1,8 @@
+Copyright (2026) Databricks, Inc.
+
+This Software includes no third-party code. It runs on Databricks serverless pipeline compute and
+uses only the Python standard library and libraries provided by the Databricks runtime
+(PySpark, Delta Lake).
+
+The demo publishes rows to https://httpbin.org/post, a public HTTP echo service operated by a third
+party, standing in for a real loyalty platform API. All data is synthetic.
