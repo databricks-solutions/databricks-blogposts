@@ -7,5 +7,5 @@ SELECT
   min(CASE WHEN state = 'inProgress'   THEN event_ts END) AS in_progress_at,
   min(CASE WHEN state = 'completed'    THEN event_ts END) AS completed_at,
   min(CASE WHEN state = 'cancelled'    THEN event_ts END) AS cancelled_at
-FROM bronze.product_order_events
+FROM telco_sdp_bronze.product_order_events
 GROUP BY order_id;

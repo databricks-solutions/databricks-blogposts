@@ -3,7 +3,7 @@ bundle:
 
 variables:
   catalog:
-    description: Unity Catalog catalog for sources (schema "bronze") and pipeline output
+    description: Unity Catalog catalog for sources (schema "telco_sdp_bronze") and pipeline output
   schema:
     description: Target schema for the pipeline tables
     default: telco_sdp

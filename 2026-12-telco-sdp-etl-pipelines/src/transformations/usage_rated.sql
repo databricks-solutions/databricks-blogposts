@@ -27,8 +27,8 @@ FROM usage_dedup u
 LEFT JOIN dim_subscription s
   ON u.msisdn = s.msisdn
  AND s.status = 'ACTIVE'
- AND u.event_ts >= s.__START_AT
- AND (s.__END_AT IS NULL OR u.event_ts < s.__END_AT)
+ AND u.event_ts >= s.__START_AT.effective_ts
+ AND (s.__END_AT IS NULL OR u.event_ts < s.__END_AT.effective_ts)
 LEFT JOIN dim_tariff t
   ON s.product_offering_id = t.product_offering_id
  AND u.event_ts >= t.__START_AT

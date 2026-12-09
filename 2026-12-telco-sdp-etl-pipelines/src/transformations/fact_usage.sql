@@ -20,4 +20,4 @@ AS SELECT
   event_ts, CAST(event_ts AS DATE) AS event_date,
   duration_sec, volume_mb, source_system,
   current_timestamp() AS ingested_at
-FROM stream(bronze.mediation_cdrs);
+FROM stream(telco_sdp_bronze.mediation_cdrs);

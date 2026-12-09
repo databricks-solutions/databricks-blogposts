@@ -22,15 +22,15 @@ All data is made up. MSISDNs, IMSIs and ICCIDs are placeholders.
 
 | Path | What it is |
 |---|---|
-| `src/transformations/dim_subscription.sql` | AUTO CDC, SCD Type 2, keyed on `subscription_id`, MSISDN tracked as an attribute |
+| `src/transformations/dim_subscription.sql` | AUTO CDC, SCD Type 2, keyed on `subscription_id`, MSISDN tracked as an attribute, ties broken by `change_seq` |
 | `src/transformations/dim_tariff.sql` | AUTO CDC, SCD Type 2, sequenced on the price's effective date |
 | `src/transformations/fact_usage.sql` | Streaming table for CDRs, with expectations and liquid clustering |
 | `src/transformations/usage_rated.sql` | Streaming table with a REPLACE WHERE flow: re-rates a rolling window of event dates, dedupes by `record_id`, point-in-time join to subscription and tariff |
 | `src/transformations/fact_product_order.sql` | Materialized view: accumulating snapshot of order milestones |
-| `setup/01_seed_sources.sql` | Creates schema `bronze` and the source tables, with the first batch of data |
+| `setup/01_seed_sources.sql` | Creates schema `telco_sdp_bronze` and the source tables, with the first batch of data |
 | `setup/02_late_arrivals.sql` | The late roaming CDR and the late order milestones |
 | `tests/expected_results.sql` | Queries to run after the second update, with expected output |
-| `experiments/` | Two flows used to check claims in the post. Not part of the pipeline. |
+| `experiments/` | A flow used to check a claim in the post. Not part of the pipeline. |
 | `databricks.yml` | Declarative Automation Bundle for a serverless pipeline |
 
 The SQL in `src/transformations/` is the same SQL as in the post, except that the `usage_rated` window comes from the pipeline parameter `rating_window_days`. The post uses 30 days. The bundle defaults to 3650 so the fixed 2026 test dates stay inside the window.
@@ -56,7 +56,7 @@ You need a Unity Catalog-enabled workspace with serverless pipelines, a SQL ware
 
 5. Run the queries in `tests/expected_results.sql` and compare the output with the expected values in the comments.
 
-To remove everything, run `databricks bundle destroy` and drop the `bronze` and `telco_sdp` schemas.
+To remove everything, run `databricks bundle destroy` and drop the `telco_sdp_bronze` and `telco_sdp` schemas.
 
 ## What the test shows
 
@@ -69,6 +69,7 @@ To remove everything, run `databricks bundle destroy` and drop the `bronze` and 
 | CDR with no record ID, CDR with negative duration | Dropped by expectations |
 | CDR with no IMSI | Kept, with a warning counted in the event log |
 | CDR for an unknown number | Kept with no subscription |
+| Two CRM changes for one subscription with the same timestamp | `change_seq` breaks the tie: one version, from the later change |
 | Order milestones arriving after `completed` | All milestones filled in |
 
 This checks correctness on a handful of rows per table. It isn't a performance benchmark.
@@ -102,10 +103,9 @@ This checks correctness on a handful of rows per table. It isn't a performance b
 
 ## Experiments
 
-- `experiments/test_struct_sequence.sql`: with `SEQUENCE BY STRUCT(effective_ts, change_seq)`, `__START_AT` and `__END_AT` become `struct<effective_ts, change_seq>`.
-- `experiments/test_order_scd1.sql`: AUTO CDC `STORED AS SCD TYPE 1` with `IGNORE NULL UPDATES` also fills in late order milestones.
+- `experiments/test_order_scd1.sql`: AUTO CDC `STORED AS SCD TYPE 1` with `IGNORE NULL UPDATES` also fills in late order milestones. After the first update, `test_fact_product_order_scd1` has only `completed_at`. After `02_late_arrivals.sql` and the second update, `acknowledged_at` and `in_progress_at` are filled in, and `state` and `event_ts` stay at the later `completed` event.
 
-To try one, copy it into `src/transformations/` and run a full refresh.
+To try it, copy it into `src/transformations/` before you deploy, then follow [Run it](#run-it) as written: two ordinary updates, no full refresh.
 
 ## Licenses
 

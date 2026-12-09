@@ -4,7 +4,7 @@ SELECT
   CASE WHEN state = 'acknowledged' THEN event_ts END AS acknowledged_at,
   CASE WHEN state = 'inProgress'   THEN event_ts END AS in_progress_at,
   CASE WHEN state = 'completed'    THEN event_ts END AS completed_at
-FROM stream(bronze.product_order_events);
+FROM stream(telco_sdp_bronze.product_order_events);
 
 CREATE OR REFRESH STREAMING TABLE test_fact_product_order_scd1;
 

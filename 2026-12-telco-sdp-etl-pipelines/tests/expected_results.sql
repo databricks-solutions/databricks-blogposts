@@ -3,14 +3,16 @@
 
 -- 1. Subscription history: S1 has 3 versions (SIM swap on 1 Mar, terminated 1 May, last version open).
 --    The 1 Feb activity-only change updates V1 in place. S2 reuses S1's MSISDN from 1 Aug.
-SELECT subscription_id, msisdn, iccid, status, last_activity_ts, __START_AT, __END_AT
+--    __START_AT and __END_AT are struct<effective_ts, change_seq>; the effective_ts field is shown.
+SELECT subscription_id, msisdn, iccid, status, change_seq, last_activity_ts,
+       __START_AT.effective_ts AS start_ts, __END_AT.effective_ts AS end_ts
 FROM <catalog>.<schema>.dim_subscription ORDER BY subscription_id, __START_AT;
 -- expected:
--- S1 | ICCID-A1 | ACTIVE     | last_activity 2026-02-01 09:00 | 2026-01-01 | 2026-03-01
--- S1 | ICCID-A2 | ACTIVE     |                                | 2026-03-01 | 2026-05-01
--- S1 | ICCID-A2 | TERMINATED |                                | 2026-05-01 | NULL
--- S2 | ICCID-B1 | ACTIVE     |                                | 2026-08-01 | NULL
--- S3 | ICCID-C1 | ACTIVE     |                                | 2026-01-01 | NULL   (tied events collapse to one row)
+-- S1 | ICCID-A1 | ACTIVE     | 2 | last_activity 2026-02-01 09:00 | 2026-01-01 | 2026-03-01
+-- S1 | ICCID-A2 | ACTIVE     | 3 |                                | 2026-03-01 | 2026-05-01
+-- S1 | ICCID-A2 | TERMINATED | 4 |                                | 2026-05-01 | NULL
+-- S2 | ICCID-B1 | ACTIVE     | 1 |                                | 2026-08-01 | NULL
+-- S3 | ICCID-C1 | ACTIVE     | 2 |                                | 2026-01-01 | NULL   (two changes share a timestamp: change_seq 2 wins, no tracked column changed, so one version)
 
 -- 2. Rated usage. With the default rating_window_days (3650) every test CDR is inside the REPLACE WHERE window.
 SELECT record_id, event_ts, subscription_id, product_offering_id, rated_amount
