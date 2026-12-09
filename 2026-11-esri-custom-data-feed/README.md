@@ -29,6 +29,13 @@ A Node.js Custom Data Provider that publishes Databricks tables as live ArcGIS S
 
 ![CDF Overview — direct integration with ArcGIS Enterprise](cdf-overview.png)
 
+![Map Viewer showing 1,000 vehicles and route status from live Delta tables, refreshed every 6 seconds](screenshots/live-map-viewer.gif)
+
+*A live example (15× time-lapse). A simulated fleet of 1,000 snowplows and other vehicles sends one GPS position a
+second to Delta tables. A Databricks job updates each vehicle's latest position and the status of each route (green
+on target, red overdue) every few seconds. ArcGIS Map Viewer shows the tables through this provider (Lakehouse
+backend) and re-queries them every 6 seconds. No data is copied into ArcGIS.*
+
 > **Getting started:** download the prebuilt package (`.cdpk`), add a `.env` with your Databricks credentials, register it in ArcGIS Server Manager, and create a feature service in Server Manager or your portal. No build step and no JSON: see [Set up in the browser](#set-up-in-the-browser-recommended). Scripts for the same steps are under [Set up from the command line](#set-up-from-the-command-line).
 
 ---
