@@ -1,0 +1,20 @@
+resources:
+  pipelines:
+    depends_on_demo:
+      name: depends_on_demo (${var.catalog}.${var.schema})
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      continuous: false        # triggered
+      # depends_on is in Public Preview (December 2026) and needs this channel.
+      # Once depends_on is generally available, this line can be removed.
+      channel: PREVIEW
+      root_path: ../src/pipeline
+      libraries:
+        - glob:
+            include: ../src/pipeline/transformations/**
+      configuration:
+        demo.dim_customer: ${var.catalog}.${var.schema}.dim_customer
+        demo.landing: /Volumes/${var.catalog}/${var.schema}/landing
+        demo.use_depends_on: ${var.use_depends_on}
+        demo.loyalty_endpoint: ${var.loyalty_endpoint}
