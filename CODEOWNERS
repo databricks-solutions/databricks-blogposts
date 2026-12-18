@@ -59,3 +59,4 @@
 /2026-11-geolakelayers/* @anandtrivedi @mjohns-databricks
 /2026-12-telco-sdp-etl-pipelines/* @osamamb
 /2026-12-lakebase-rescue-quarantine/* @udaysat-db
+/2026-12-enabling-user-edits-in-databricks-apps/* @jacksandom @achasol
