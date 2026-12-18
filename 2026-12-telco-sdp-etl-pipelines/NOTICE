@@ -1,0 +1,8 @@
+## Support
+Databricks does not offer official support for `dbdemos` or any demo or blogpost assets.
+If you have any issues with this content, please open a GitHub issue, and the demo team will look into it on a best-effort basis.
+
+## Data
+All data in this folder is synthetic. No external dataset is included or downloaded.
+`setup/01_seed_sources.sql` and `setup/02_late_arrivals.sql` create every source row with SQL INSERT statements.
+Subscriber, MSISDN, IMSI, ICCID, tariff and order values are made-up placeholders and do not belong to any real operator or person.
