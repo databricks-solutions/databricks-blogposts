@@ -52,7 +52,8 @@ The app then saves with `06_save.sql`, or `app/save-decision.ts`, for each decis
 - `app.user` is whatever the app passes. Take it from the `X-Forwarded-Email` header, refuse to save
   without one, and keep `UPDATE` on the view to the app's role.
 
-Tested on AWS with Lakebase Postgres 17, triggered synced tables and Databricks Apps, October 2026.
+Tested as of October 2026 on Databricks AWS, using Lakebase (Postgres 17), triggered incremental synced
+tables, and Databricks Apps.
 
 ## Libraries
 
