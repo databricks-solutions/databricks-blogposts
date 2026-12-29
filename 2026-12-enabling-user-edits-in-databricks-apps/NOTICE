@@ -1,0 +1,7 @@
+Copyright (2026) Databricks, Inc.
+
+This Software uses the following third-party libraries. They are installed by the app that uses
+the code, and are not redistributed in this folder:
+
+node-postgres (pg) - MIT - https://github.com/brianc/node-postgres
+@types/pg - MIT - https://github.com/DefinitelyTyped/DefinitelyTyped
