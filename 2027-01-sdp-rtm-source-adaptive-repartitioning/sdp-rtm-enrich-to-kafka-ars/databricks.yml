@@ -1,0 +1,39 @@
+# Databricks Asset Bundle: RTM on SDP -> enrich transactions -> Kafka (3 flows, 1 pipeline)
+# One pipeline runs three RTM flows, each reading the `transactions` topic and writing to
+# transactions_enriched_<N>. Runs on SERVERLESS compute via Lakeflow Spark Declarative Pipelines.
+
+bundle:
+  name: sdp-rtm-enrich-to-kafka-ars
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://<DATABRICKS_HOST>
+      profile: <DATABRICKS_PROFILE>
+
+  # No `mode` -> continuous is honored. `mode: development` disables continuous
+  # execution, forcing triggered runs, so RTM needs this target.
+  prod:
+    workspace:
+      host: https://<DATABRICKS_HOST>
+      profile: <DATABRICKS_PROFILE>
+
+resources:
+  pipelines:
+    rtm_enrich_ars:
+      name: sdp-rtm-enrich-ars
+      catalog: main
+      schema: blog_adaptive_repartitioning
+      serverless: true
+      photon: true
+      edition: ADVANCED
+      continuous: true
+      channel: PREVIEW
+      configuration:
+        spark.databricks.streaming.realTimeMode.enabled: "true"
+        output_topics: "blog_asr_transactions_enriched_1,blog_asr_transactions_enriched_2,blog_asr_transactions_enriched_3"
+      libraries:
+        - file:
+            path: transformations/rtm_enrich_to_kafka.py
