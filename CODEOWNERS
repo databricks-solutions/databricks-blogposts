@@ -60,3 +60,4 @@
 /2026-12-telco-sdp-etl-pipelines/* @osamamb
 /2026-12-lakebase-rescue-quarantine/* @udaysat-db
 /2026-12-enabling-user-edits-in-databricks-apps/* @jacksandom @achasol
+/2026-12-SDP-depends_on/* @craig-db @jiteshsoni

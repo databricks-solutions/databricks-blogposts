@@ -1,0 +1,23 @@
+bundle:
+  name: sdp_depends_on_demo
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for the demo schema (required, pass with --var catalog=<name>)
+  schema:
+    description: Schema for the demo tables and landing volume
+    default: depends_on_demo
+  use_depends_on:
+    description: "true = enrich_orders waits for merge_customers (depends_on); false = no ordering"
+    default: "true"
+  loyalty_endpoint:
+    description: HTTP endpoint the loyalty_api data source POSTs to (default is a public echo service)
+    default: https://httpbin.org/post
+
+targets:
+  dev:
+    mode: development
+    default: true
