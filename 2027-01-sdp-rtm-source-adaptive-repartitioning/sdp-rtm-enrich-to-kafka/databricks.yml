@@ -1,0 +1,74 @@
+# Databricks Asset Bundle: RTM on SDP -> enrich transactions -> Kafka
+# Reads the `transactions` topic, looks up each customer's profile, and writes to
+# transactions_enriched_<N>. Runs on SERVERLESS compute via Lakeflow Spark Declarative Pipelines.
+
+bundle:
+  name: sdp-rtm-enrich-to-kafka
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://<DATABRICKS_HOST>
+      profile: <DATABRICKS_PROFILE>
+
+  # No `mode` -> continuous is honored. `mode: development` disables continuous
+  # execution, forcing triggered runs, so RTM needs this target.
+  prod:
+    workspace:
+      host: https://<DATABRICKS_HOST>
+      profile: <DATABRICKS_PROFILE>
+
+resources:
+  pipelines:
+    rtm_enrich_1:
+      name: sdp-rtm-enrich-1
+      catalog: main
+      schema: blog_adaptive_repartitioning
+      serverless: true
+      photon: true
+      edition: ADVANCED
+      continuous: true
+      channel: PREVIEW
+      configuration:
+        spark.databricks.streaming.realTimeMode.enabled: "true"
+        output_topic: "blog_asr_transactions_enriched_1"
+        source.max_partitions: "8"                    # remove for Source Stage Adaptive Repartitioning
+      libraries:
+        - file:
+            path: transformations/rtm_enrich_to_kafka.py
+
+    rtm_enrich_2:
+      name: sdp-rtm-enrich-2
+      catalog: main
+      schema: blog_adaptive_repartitioning
+      serverless: true
+      photon: true
+      edition: ADVANCED
+      continuous: true
+      channel: PREVIEW
+      configuration:
+        spark.databricks.streaming.realTimeMode.enabled: "true"
+        output_topic: "blog_asr_transactions_enriched_2"
+        source.max_partitions: "8"                    # remove for Source Stage Adaptive Repartitioning
+      libraries:
+        - file:
+            path: transformations/rtm_enrich_to_kafka.py
+
+    rtm_enrich_3:
+      name: sdp-rtm-enrich-3
+      catalog: main
+      schema: blog_adaptive_repartitioning
+      serverless: true
+      photon: true
+      edition: ADVANCED
+      continuous: true
+      channel: PREVIEW
+      configuration:
+        spark.databricks.streaming.realTimeMode.enabled: "true"
+        output_topic: "blog_asr_transactions_enriched_3"
+        source.max_partitions: "8"                    # remove for Source Stage Adaptive Repartitioning
+      libraries:
+        - file:
+            path: transformations/rtm_enrich_to_kafka.py
